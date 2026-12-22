@@ -766,6 +766,10 @@ def run_task_generate():
                 "ASSERTIONS=1",
                 "-s",
                 "ALLOW_MEMORY_GROWTH=1",
+                # Emscripten's default stack of 64 KB is nearly exhausted by
+                # recursion that PDFium allows, such as 1024 page tree levels.
+                "-s",
+                "STACK_SIZE=1048576",
                 "-sMODULARIZE",
                 "-sEXPORT_NAME=PDFiumModule",
                 "-std=c++11",
